@@ -26,3 +26,13 @@ cart.push({
  });
  }
 }
+ export function removefromcart(productId){
+   let newcart= [];
+   cart.forEach((cartitem)=>{
+   if (cartitem.productId !== productId){
+      newcart.push(cartitem);
+   }
+   cart = newcart;
+
+})
+}
