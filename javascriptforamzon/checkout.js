@@ -14,7 +14,7 @@ cart.forEach ((item) => {
     
        cartsummeryHTML +=  
          
-       ` <div class="cart-item-container">
+       ` <div class="cart-item-container  js-cart-${machingproduct.id}">
             <div class="delivery-date">
               Delivery date: Tuesday, June 21
             </div>
@@ -98,6 +98,10 @@ document.querySelectorAll('.delete-but-js').forEach((link) =>{
 link.addEventListener('click', ()=>{
     const productId = link.dataset.productId;
     removefromcart(productId);
-    console.log(cart);
-});
+    
+   const continer= document.querySelector(`.js-cart-${productId}`);
+
+continer.remove();
+  });
+
 });
