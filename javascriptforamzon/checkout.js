@@ -1,5 +1,14 @@
 import{cart, removefromcart} from '../data/cart.js';
 import { products } from '../data/products.js';
+import dayjs from 'https://unpkg.com/dayjs@1.11.10/esm/index.js';
+import{deliveroptions} from '../data/deliveryoption.js';
+
+const today = dayjs();
+const datestring = today.format('dddd, MMMM  D');
+
+
+
+
 let cartsummeryHTML = '';
 cart.forEach ((item) => {
     const productId = item.productId;
@@ -16,7 +25,7 @@ cart.forEach ((item) => {
          
        ` <div class="cart-item-container  js-cart-${machingproduct.id}">
             <div class="delivery-date">
-              Delivery date: Tuesday, June 21
+              Delivery date: ${datestring}
             </div>
 
             <div class="cart-item-details-grid">
@@ -48,52 +57,46 @@ cart.forEach ((item) => {
                 <div class="delivery-options-title">
                   Choose a delivery option:
                 </div>
-                <div class="delivery-option">
-                  <input type="radio" checked
-                    class="delivery-option-input"
-                    name="delivery-option-${machingproduct.id}">
-                  <div>
-                    <div class="delivery-option-date">
-                      Tuesday, June 21
-                    </div>
-                    <div class="delivery-option-price">
-                      FREE Shipping
-                    </div>
-                  </div>
-                </div>
-                <div class="delivery-option">
-                  <input type="radio"
-                    class="delivery-option-input"
-                    name="delivery-option-${machingproduct.id}">
-                  <div>
-                    <div class="delivery-option-date">
-                      Wednesday, June 15
-                    </div>
-                    <div class="delivery-option-price">
-                      $4.99 - Shipping
-                    </div>
-                  </div>
-                </div>
-                <div class="delivery-option">
-                  <input type="radio"
-                    class="delivery-option-input"
-                    name="delivery-option-${machingproduct.id}">
-                  <div>
-                    <div class="delivery-option-date">
-                      Monday, June 13
-                    </div>
-                    <div class="delivery-option-price">
-                      $9.99 - Shipping
-                    </div>
-                  </div>
-                </div>
+                ${deliveryoptionHTML(machingproduct , cart)}
               </div>
             </div>
           </div> `;
      
 
 });
-document.querySelector('.order-summary-js').innerHTML = cartsummeryHTML;
+function deliveryoptionHTML(machingproduct , cart){
+  let html = '';
+deliveroptions.forEach((deliveroption)=>{
+  const today = dayjs();
+  const deliveryDate = today.add(
+    deliveroption.deliveryday, 'days'
+  );
+  const datestring = deliveryDate.format('dddd, MMMM  D');
+  const pricestring = deliveroption.pricecents === 0
+  ? 'FREE'
+  :`$${(deliveroption.pricecents / 100).toFixed(2)} `
+  const ischecked = deliveroptions.id === cart.deliveroptionId;
+  
+  html += 
+ `                <div class="delivery-option">
+                   <input type="radio"
+                  ${ischecked ? 'checked': ''}
+                    class="delivery-option-input"
+                    name="delivery-option-${machingproduct.id}">
+                   <div>
+                     <div class="delivery-option-date">
+                      ${datestring}
+                     </div>
+                     <div class="delivery-option-price">
+                      ${pricestring}- Shipping
+                     </div>
+                   </div>
+                  </div>`
+});
+return html;``
+}
+document.querySelector('.order-summary-js').innerHTML = 
+cartsummeryHTML;
 document.querySelectorAll('.delete-but-js').forEach((link) =>{
 link.addEventListener('click', ()=>{
     const productId = link.dataset.productId;
