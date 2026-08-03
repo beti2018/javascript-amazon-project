@@ -2,13 +2,14 @@ import {cart}from '../../data/cart.js'
 import {toeasyuse} from '../../data/products.js';
 import {getdiliveryoption} from '../../data/deliveryoption.js';
 
+  
+export function renderpaymentsummary(){
   let productpriceCent = 0;
   let shippingpriceCent = 0;
-export function renderpaymentsummary(){
     cart.forEach((cartItem) => {
         const product = toeasyuse(cartItem.productId);
         productpriceCent += product.priceCents* cartItem.quantity;
-        const deliveryOption = getdiliveryoption (cartItem.deliveryOptionId);
+        const deliveryOption = getdiliveryoption (cartItem.deliveryOptionId) ;
         shippingpriceCent += deliveryOption.pricecents;
         
     });

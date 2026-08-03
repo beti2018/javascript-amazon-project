@@ -7,6 +7,7 @@ import {
 import { products ,toeasyuse } from '../../data/products.js';
 import dayjs from 'https://unpkg.com/dayjs@1.11.10/esm/index.js';
 import { deliveroptions , getdiliveryoption } from '../../data/deliveryoption.js';
+import {renderpaymentsummary} from './paymentsummery.js';
 export function remderordersummary(){
       let cartSummaryHTML = '';
 
@@ -166,7 +167,7 @@ export function remderordersummary(){
             document.querySelector(`.js-cart-${productId}`);
 
           container.remove();
-
+          renderpaymentsummary();
         });
 
       });
@@ -186,6 +187,7 @@ export function remderordersummary(){
           );
 
           remderordersummary();
+          renderpaymentsummary();
         });
 
       });

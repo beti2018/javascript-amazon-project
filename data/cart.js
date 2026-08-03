@@ -29,7 +29,7 @@ export function addid(productId) {
    else{ cart.push({ 
    productId : productId ,
    quantity: 1, 
-   deliveroptionsId: '1' }); } 
+   deliveroptionsId: 1 }); } 
 
   saveToStorage();
 
