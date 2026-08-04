@@ -17,35 +17,47 @@ export function renderpaymentsummary(){
         const taxpriceCent = (totalpriceCent * 0.1);
         const lasttotal = totalpriceCent + taxpriceCent;
         
-        
+
+
+let cartQuantity = 0;
+cart.forEach ( (item) =>{
+    cartQuantity += item.quantity;
+   
+ });
+ 
+document.querySelector('.return-to-home-link').
+ innerHTML =cartQuantity;
+
+
+
         const paymentsummryHTML =`
           <div class="payment-summary-title">
             Order Summary
           </div>
 
           <div class="payment-summary-row">
-            <div>Items (3):</div>
-            <div class="payment-summary-money">$${(productpriceCent / 100).toFixed(2)}</div>
+            <div> Items (${cartQuantity}):</div>
+            <div class="payment-summary-money">$${(Math.round(productpriceCent) / 100).toFixed(2)}</div>
           </div>
 
           <div class="payment-summary-row">
             <div>Shipping &amp; handling:</div>
-            <div class="payment-summary-money">$${(shippingpriceCent / 100).toFixed(2)}</div>
+            <div class="payment-summary-money">$${(Math.round(shippingpriceCent) / 100).toFixed(2)}</div>
           </div>
 
           <div class="payment-summary-row subtotal-row">
             <div>Total before tax:</div>
-            <div class="payment-summary-money">$${(totalpriceCent / 100).toFixed(2)}</div>
+            <div class="payment-summary-money">$${(Math.round(totalpriceCent) / 100).toFixed(2)}</div>
           </div>
 
           <div class="payment-summary-row">
             <div>Estimated tax (10%):</div>
-            <div class="payment-summary-money">$${(taxpriceCent / 100).toFixed(2)}</div>
+            <div class="payment-summary-money">$${(Math.round(taxpriceCent) / 100).toFixed(2)}</div>
           </div>
 
           <div class="payment-summary-row total-row">
             <div>Order total:</div>
-            <div class="payment-summary-money">$${(lasttotal / 100).toFixed(2)}</div>
+            <div class="payment-summary-money">$${(Math.round(lasttotal) / 100).toFixed(2)}</div>
           </div>
 
           <button class="place-order-button button-primary">
