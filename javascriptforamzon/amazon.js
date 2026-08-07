@@ -1,9 +1,9 @@
 import{cart, addid} from '../data/cart.js';
-import{products} from '../data/products.js'
+import{products } from '../data/products.js'
 
 let productsHTML = '';
 
-products.forEach((product) => {
+ products.forEach((product) => {
   productsHTML += `
     <div class="product-container">
       <div class="product-image-container">
@@ -42,6 +42,9 @@ products.forEach((product) => {
         </select>
       </div>
 
+   ${product.extraInfoHTML()}
+      
+    
       <div class="product-spacer"></div>
 
       <div class="added-to-cart">
@@ -56,6 +59,7 @@ products.forEach((product) => {
       </button>
     </div>
   `;
+    
 });
 
 function addcart (){

@@ -31,8 +31,31 @@
       getingprice(){
       return `${(Math.round(this.priceCents) / 100).toFixed(2) }`;
       }
+
+       extraInfoHTML() {
+    return '';
   }
-      export const products = [
+  }
+
+  class Clothing extends Products {
+   sizeChartLink;
+   constructor(productDetails){
+    super(productDetails);
+   this.sizeChartLink = productDetails.sizeChartLink;
+   }
+
+   extraInfoHTML() {
+    return `
+    <a href="${this.sizeChartLink}"  target ="_blank">
+    size chart
+      </a>
+    `;
+   }
+   
+  }
+
+  
+    export const products = [
   {
     id: "e43638ce-6aa0-4b85-b27f-e1d07eb678c6",
     image: "images/products/athletic-cotton-socks-6-pairs.jpg",
@@ -692,5 +715,8 @@
     ]
   }
 ].map((productDetails) =>{
+  if(productDetails.type === 'clothing'){
+    return new Clothing(productDetails);
+  }
   return new Products(productDetails);
 });
