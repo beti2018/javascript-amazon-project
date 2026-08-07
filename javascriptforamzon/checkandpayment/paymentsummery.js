@@ -25,8 +25,6 @@ cart.forEach ( (item) =>{
    
  });
  
-document.querySelector('.return-to-home-link').
- innerHTML =cartQuantity;
 
 
 

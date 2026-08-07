@@ -8,6 +8,8 @@ import { products ,toeasyuse } from '../../data/products.js';
 import dayjs from 'https://unpkg.com/dayjs@1.11.10/esm/index.js';
 import { deliveroptions , getdiliveryoption } from '../../data/deliveryoption.js';
 import {renderpaymentsummary} from './paymentsummery.js';
+
+
 export function remderordersummary(){
       let cartSummaryHTML = '';
 
@@ -39,7 +41,8 @@ export function remderordersummary(){
         const dateString = deliveryDate.format('dddd, MMMM D');
 
         cartSummaryHTML += `
-          <div class="cart-item-container js-cart-${matchingProduct.id}">
+          <div class="cart-item-container js-cart-${matchingProduct.id}
+          js-testingcart-continer">
             <div class="delivery-date">
               Delivery date: ${dateString}
             </div>
@@ -61,7 +64,8 @@ export function remderordersummary(){
                   $${(matchingProduct.priceCents / 100).toFixed(2)}
                 </div>
 
-                <div class="product-quantity">
+                <div class="product-quantity
+                js-test-quantity-${matchingProduct.id}">
                   <span>
                     Quantity:
                     <span class="quantity-label">
@@ -74,7 +78,10 @@ export function remderordersummary(){
                   </span>
 
                   <span
-                    class="delete-quantity-link link-primary delete-but-js"
+                    class="delete-quantity-link 
+                    link-primary 
+                    delete-but-js   
+                    js-delete-but1-${matchingProduct.id}"
                     data-product-id="${matchingProduct.id}">
                     Delete
                   </span>
