@@ -1,15 +1,15 @@
 class  Cart {
 cartItems ;
-localstoragekey;
+#localstoragekey;
 
 constructor(localstoragekey){
     this.localstoragekey= localstoragekey ;
-    this.lodfrmstorage();
+    this.#lodfrmstorage();
 
 }
 
-lodfrmstorage() {
-  this.cartItems = JSON.parse(localStorage.getItem(this.localstoragekey));
+#lodfrmstorage() {
+  this.cartItems = JSON.parse(localStorage.getItem(this.#localstoragekey));
 
 if (!this.cartItems) {
   this.cartItems = [
@@ -31,7 +31,7 @@ if (!this.cartItems) {
 
 
 saveToStorage() {
-  localStorage.setItem(this.localstoragekey, JSON.stringify(this.cartItems));
+  localStorage.setItem(this.#localstoragekey, JSON.stringify(this.cartItems));
 }
 
 
