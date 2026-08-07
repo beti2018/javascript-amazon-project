@@ -61,7 +61,7 @@ export function remderordersummary(){
                 </div>
 
                 <div class="product-price">
-                  $${(matchingProduct.priceCents / 100).toFixed(2)}
+                  $${matchingProduct.getingprice()}
                 </div>
 
                 <div class="product-quantity
