@@ -70,6 +70,8 @@
   });
   console.log('lod products');
   
+    }).catch((error)=>{
+    console.log('error');
     });
 
     return promise;
@@ -88,6 +90,12 @@
   });
   console.log('lod products');
   fun();
+    });
+
+
+    xhr.addEventListener('error',()=>{
+      console.log('error');
+      
     });
 
     xhr.open('GET','https://supersimplebackend.dev/products');

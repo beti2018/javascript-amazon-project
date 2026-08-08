@@ -6,13 +6,18 @@ import { loadCart } from '../data/cart.js';
 //import '..//data/backend-practice.js';
 
 async function loadpage(){
+    try{
     await loadproductfetch();
-    
-    await new Promise((resolve) => {
+    await new Promise((resolve, reject) => {
     loadCart(() => {
         resolve();
+        reject('error3');
     });
     });
+    }catch(error)  {
+  console.log('error');
+    }
+   
 
 
     remderordersummary();
