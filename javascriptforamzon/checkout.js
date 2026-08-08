@@ -5,8 +5,22 @@ import { loadCart } from '../data/cart.js';
 //import '../data/cart-class.js';
 //import '..//data/backend-practice.js';
 
+async function loadpage(){
+    await loadproductfetch();
+    
+    await new Promise((resolve) => {
+    loadCart(() => {
+        resolve();
+    });
+    });
 
 
+    remderordersummary();
+    renderpaymentsummary();
+}
+loadpage();
+
+/*
 
 Promise.all([
     loadproductfetch() ,
@@ -22,5 +36,5 @@ new Promise((resolve) => {
     renderpaymentsummary();
 });
 
-
+*/
 
