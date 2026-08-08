@@ -1,6 +1,7 @@
 import {cart}from '../../data/cart.js'
 import {toeasyuse} from '../../data/products.js';
 import {getdiliveryoption} from '../../data/deliveryoption.js';
+import{addorder}from '../../data/order.js';
 
   
 export function renderpaymentsummary(){
@@ -58,9 +59,29 @@ cart.forEach ( (item) =>{
             <div class="payment-summary-money">$${(Math.round(lasttotal) / 100).toFixed(2)}</div>
           </div>
 
-          <button class="place-order-button button-primary">
+          <button class="place-order-button button-primary   js-place-order">
             Place your order
           </button>
         `;
  document.querySelector('.payment-summary').innerHTML = paymentsummryHTML;
+ document.querySelector('.js-place-order').addEventListener('click',async()=>{
+  try{
+    const response = await fetch('https://supersimplebackend.dev/orders', {
+    method:'POST',
+    headers:{
+      'Content-Type':'appllcation/json'
+    },
+    body:JSON.stringify({
+      cart: cart
+    })
+  });
+  const order = await response.JSON();
+  addorder(order);
+  
+  } catch(error){
+ console.log('error');
+  }
+
+  window.location.href= 'orders.html';
+  });
 }
