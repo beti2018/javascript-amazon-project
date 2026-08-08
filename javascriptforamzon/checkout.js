@@ -1,6 +1,6 @@
 import {remderordersummary} from './checkandpayment/cheking.js';
 import {renderpaymentsummary} from './checkandpayment/paymentsummery.js';
-import { loadproduct } from '../data/products.js';
+import { loadproductfetch } from '../data/products.js';
 import { loadCart } from '../data/cart.js';
 //import '../data/cart-class.js';
 //import '..//data/backend-practice.js';
@@ -9,11 +9,7 @@ import { loadCart } from '../data/cart.js';
 
 
 Promise.all([
-new Promise((resolve) => {
-    loadproduct(() => {
-        resolve();
-    });
-}),
+    loadproductfetch() ,
 
 new Promise((resolve) => {
     loadCart(() => {

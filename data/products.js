@@ -55,6 +55,26 @@
   }
 
 
+
+  export function loadproductfetch()  {
+    const promise = fetch('https://supersimplebackend.dev/products').then((response)=>{
+    return response.json()
+    
+  
+  }).then((productData)=>{
+      products = productData.map((productDetails) =>{
+  if(productDetails.type === 'clothing'){
+    return new Clothing(productDetails);
+  }
+  return new Products(productDetails);
+  });
+  console.log('lod products');
+  
+    });
+
+    return promise;
+  }
+
   export let products =[];
   export function loadproduct(fun){
     const xhr = new XMLHttpRequest();
