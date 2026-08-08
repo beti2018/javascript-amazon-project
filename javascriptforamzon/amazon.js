@@ -1,5 +1,8 @@
 import{cart, addid} from '../data/cart.js';
-import{products } from '../data/products.js'
+import{products ,loadproduct } from '../data/products.js'
+loadproduct(readerproduct);
+
+function readerproduct(){
 
 let productsHTML = '';
 
@@ -82,3 +85,4 @@ button.addEventListener('click' , () =>{
 
 });
 });
+}

@@ -1,6 +1,8 @@
+import { products } from "./products";
+
 const xhr = new XMLHttpRequest();
 xhr.addEventListener('load', () =>{
-    console.log(xhr.response);
+    products= JSON.parse(xhr.response);
 });
 xhr.open('GET', 'https://supersimplebackend.dev');
 xhr.send();
