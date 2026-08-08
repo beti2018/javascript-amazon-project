@@ -10,6 +10,7 @@ import { deliveroptions , getdiliveryoption } from '../../data/deliveryoption.js
 import {renderpaymentsummary} from './paymentsummery.js';
 
 
+
 export function remderordersummary(){
       let cartSummaryHTML = '';
 
