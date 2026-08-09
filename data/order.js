@@ -1,6 +1,6 @@
 export const orders = JSON.parse(localStorage.getItem('orders'))|| [];
 
-function addorder(order){
+export function addorder(order){
 orders.unshift();
 }
 function savetostorage(){
